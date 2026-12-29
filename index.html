@@ -2,6 +2,14 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI 時代的決策科學｜判斷素養實驗室</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#121d26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="決策科學">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap">
 <style>
 :root{--k0:#fff;--k1:#eef4f2;--k2:#17302f;--k3:#4b6462;--k4:#b9cbc7;--k5:#fff;--k6:#1c3a4d;--k7:#fff;--k8:#a64f06;--k9:#fdeedd;--k10:#17647f;--k11:#e2f2f7;--k12:#1a6b45;--k13:#fff;--k14:#fff;--k15:#fffbe9;--k16:#cdbf8e;--k17:#efe8f5;--k18:#e3f2e9;--k19:#fff3dc;--k20:#1c3a4d;--k21:#fff;--k22:#e2d3b2}
@@ -113,8 +121,11 @@ aside nav button{white-space:nowrap}main{width:100%;margin-inline:auto}@media(mi
 @media(max-height:480px) and (orientation:landscape){#player{flex-wrap:nowrap}#pager{order:9;flex:none;border:0;padding:0;margin-left:6px}#gP,#gT{display:none}aside{position:static}}
 @media print{.fin{display:none!important}}
 main .duo{padding:0;margin:0 0 20px}.duo h2{font:700 20px/1.5 "Noto Sans TC","PingFang TC",sans-serif;margin:0 0 12px}.duo>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.duo .course{margin:0;align-content:start;border-left:0;border-top:7px solid #5fb7dc}.duo .dec{border-top-color:#f0a04b}.duo strong{font-size:26px;line-height:1.4;color:#a5dcf2}.duo .dec strong{color:#ffc98a}.duo .course b{font-size:17px;font-weight:500}.duo .course span{margin-top:6px}@media(max-width:620px){.duo>div{grid-template-columns:minmax(0,1fr)}.duo strong{font-size:23px}}@media print{.duo{break-before:auto!important;break-inside:avoid}.duo strong{color:#000!important}}
+#appB{margin-left:auto;align-self:center;min-height:44px;background:#f0a04b;border-color:#f0a04b;color:#16222b;white-space:nowrap}header .in{padding-left:max(26px,env(safe-area-inset-left));padding-right:max(26px,env(safe-area-inset-right))}
+#app{width:min(520px,94vw);padding:22px;background:var(--card);color:var(--ink)}.apph{display:flex;align-items:center;gap:14px;margin-bottom:14px}.apph img{border-radius:17px}.apph h2{flex:1;font-size:24px}#app h3{margin:22px 0 6px;font-size:19px}#app ol{padding-left:1.4em;margin:0 0 10px}#app li{margin-bottom:6px}#app progress{display:block;width:100%;height:10px;margin:0}#app progress[hidden]{display:none}#app p{margin-bottom:8px}
+@media(max-width:620px){header .in{display:grid;grid-template-columns:minmax(0,1fr) auto}header p{grid-column:1/-1;grid-row:2}}@media print{#appB,#app{display:none!important}}
 </style></head><body>
-<header><div class="in"><h1>AI 時代的決策科學</h1><p>判斷素養實驗室。AI 越來越強，哪一段是你的？帶一個真實的決定進來，走完八個單元。</p></div></header>
+<header><div class="in"><h1>AI 時代的決策科學</h1><p>判斷素養實驗室。AI 越來越強，哪一段是你的？帶一個真實的決定進來，走完八個單元。</p><button id="appB">安裝 App</button></div></header>
 <div class="in shell">
 <aside><p id="status"></p><svg id="grow" aria-hidden="true"></svg><progress id="progress" max="8" value="0" aria-label="完成單元數"></progress><nav id="nav" aria-label="單元"></nav><div id="rd" aria-hidden="true"><i></i></div></aside>
 <main id="main">
@@ -250,6 +261,8 @@ main .duo{padding:0;margin:0 0 20px}.duo h2{font:700 20px/1.5 "Noto Sans TC","Pi
 <a class="course dec" href="https://sat.cool/course/237" target="_blank" rel="noopener"><strong>教如何下決策</strong><b>AI 時代的決策科學課｜升級大腦作業系統，讓 AI 成為最強外掛</b><span>sat.cool/course/237（另開分頁），本學習單的來源課程</span></a></div></div><details class="srcs"><summary>教材來源與說明</summary><p>教材依李海碩《AI 時代的決策科學課》2026/12/28 開賣直播完整筆記 v1.0 改編，圖解取自簡報《AI 時代的決策科學》，部分經裁切。小遊戲為本學習單新增。練習題與教育情境為本學習單新增；非官方課程，未包含正式 335 個框架與 124 個工具。研究數據依筆記轉述，未獨立查證；麥田勝率與離職試算已重新計算。</p><p>Podcast〈用 AI 翻倍人生決策勝率〉、〈用 37% 法則提升決策勝率〉，上線時經壓縮；逐字稿由語音辨識產生。</p><p>本頁不連接 AI API；引導為預設問題。文字保存在此瀏覽器（若支援 localStorage），請勿填寫敏感個資。</p></details></footer>
 </main></div>
 <div id="player" role="region" aria-label="單元切換與 Podcast 播放器"><div id="pager"><button id="gP" aria-label="上一單元">←<span> 上一單元</span></button><span id="gT"></span><button id="gN">下一單元 →</button></div><button id="pb" aria-label="倒退 15 秒">−15</button><button id="pp" aria-label="播放">播放</button><button id="pf" aria-label="前進 15 秒">＋15</button><div class="pm"><div class="pt"><span id="pt"></span><span id="pc"></span></div><div class="pw"><div id="pwv"></div><input type="range" id="ps" min="0" max="859" value="0" aria-label="播放位置"></div></div><button id="pr" aria-label="播放速度">1×</button><button id="pl">逐字稿</button></div>
+<dialog id="app" aria-labelledby="appT"><div class="apph"><img src="icons/icon-192.png" width="72" height="72" alt=""><h2 id="appT">決策科學 App</h2><button id="appX">關閉</button></div>
+<div id="appI"></div><h3>離線使用</h3><p>下載兩集 Podcast、完整筆記和所有圖片，約 13 MB。之後沒有網路也能用。</p><div class="row"><button id="offB" class="go">下載離線內容</button><button id="offD" hidden>刪除離線內容</button></div><progress id="offP" max="1" value="0" hidden aria-label="下載進度"></progress><p id="offT" role="status"></p></dialog>
 <dialog id="lb" aria-label="放大圖片"><div class="lbar"><b id="lbT"></b><button id="lbP">上一張</button><button id="lbN">下一張</button><button id="lbX">關閉</button></div><div class="lbw"><img id="lbI" alt=""></div></dialog>
 
 <script>
@@ -551,6 +564,27 @@ function glist(){$('gl').innerHTML=[[1,'luck','實力還是運氣','好過程也
 
 const rd=()=>{const e=document.querySelector('.fin').getBoundingClientRect().top+scrollY-innerHeight+160;$('rd').firstElementChild.style.width=Math.max(0,Math.min(100,e>0?scrollY/e*100:100))+'%'};addEventListener('scroll',rd,{passive:true});addEventListener('resize',rd);
 au.addEventListener('play',()=>$('player').classList.add('used'));
+
+// ===== App：安裝、離線、存檔 =====
+{const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),inapp=/Line\/|FBAN|FBAV|Instagram/i.test(ua),alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,D=$('app');let ask=null;
+const how=()=>{$('appI').innerHTML=alone?'<p>已經安裝好了，你正在使用 App。</p>':inapp?'<p>你正在 LINE 或臉書裡開啟網頁，這裡不能安裝。請點選單，選「用預設瀏覽器開啟」，再回到這裡。</p>':ask?'<p>裝到桌面，像一般 App 一樣打開。</p><div class="row"><button id="insB" class="go">立即安裝</button></div>':ios?'<p>用 Safari 開啟這個網頁，然後：</p><ol><li>點「分享」圖示（方框加向上箭頭）。找不到時，先點「⋯」。</li><li>往下找，選「加入主畫面」。</li><li>點右上角的「加入」。</li></ol><p class="small">裝好後是獨立的空間，原本在 Safari 寫的內容不會帶過去。請先到「我的決策日誌」匯出。</p>':/Android/.test(ua)?'<p>用 Chrome 開啟，點右上角「⋮」，選「安裝應用程式」或「加到主畫面」。</p>':'<p>用 Chrome 或 Edge 開啟，點網址列右側的安裝圖示。Mac 的 Safari 請選「檔案」，再選「加入 Dock」。</p>';
+ const b=$('insB');if(b)b.onclick=async()=>{const e=ask;ask=null;e.prompt();const c=await e.userChoice;if(c.outcome==='accepted')D.close();else how()}};
+if(alone)$('appB').textContent='離線使用';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(D.open)how()});addEventListener('appinstalled',()=>{$('appB').textContent='離線使用'});
+$('appB').onclick=()=>{how();stat();D.showModal()};$('appX').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};
+// 離線內容：放在獨立快取，網頁更新時不必重新下載
+const C='decision-media-v1',LIST=[...Object.values(IMG),...NIMG,'notes/decision-science-notes-v1.0.pdf','audio/ep1.mp3','audio/ep2.mp3'],can='caches'in window&&'serviceWorker'in navigator;let busy=false;
+const left=async()=>{const c=await caches.open(C),o=[];for(const u of LIST)if(!await c.match(u))o.push(u);return o};
+async function stat(){if(busy)return;if(!can){$('offB').disabled=true;$('offT').textContent='這個瀏覽器不支援離線使用。';return}const o=await left();$('offB').hidden=!o.length;$('offD').hidden=o.length===LIST.length;$('offT').textContent=o.length?'':'已下載完成，沒有網路也能使用。'}
+$('offB').onclick=async()=>{busy=true;$('offB').disabled=true;const P=$('offP');P.hidden=false;P.max=LIST.length;try{await navigator.serviceWorker.ready;navigator.storage?.persist?.();const c=await caches.open(C),o=await left();let n=LIST.length-o.length;P.value=n;for(const u of o){$('offT').textContent=u.startsWith('audio')?'正在下載 Podcast，請稍候。':`正在下載 ${n+1} / ${LIST.length}`;const r=await fetch(u,{cache:'no-cache'});if(!r.ok||r.status!==200)throw 0;await c.put(u,r);P.value=++n}busy=false;await stat()}catch(e){busy=false;$('offT').textContent='下載中斷了。請確認網路後再按一次，會從沒下載的部分繼續。'}$('offB').disabled=false;P.hidden=true};
+$('offD').onclick=async()=>{await caches.delete(C);$('offB').hidden=false;$('offD').hidden=true;$('offT').textContent='已刪除離線內容，你寫的紀錄沒有動到。'};
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// 先取得檔案再存，離線時才能從快取拿到
+$('nD').onclick=async()=>{const m=$('nDT');m.textContent='正在準備檔案。';try{const r=await fetch('notes/decision-science-notes-v1.0.pdf');if(!r.ok)throw 0;const u=URL.createObjectURL(new Blob([await r.blob()],{type:'application/pdf'})),l=document.createElement('a');l.href=u;l.download='直播完整筆記_AI時代的決策科學課_v1.0.pdf';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);m.textContent='已送出下載。如果沒有反應，請改用 Safari 或 Chrome 開啟這個網頁。'}catch(e){m.textContent='下載失敗，請確認網路後再試一次。'}};
+// iPhone 的 App 模式不能直接下載檔案，改開分享選單，可選「儲存到檔案」
+if(alone&&ios&&navigator.canShare){const sh=async(f,m)=>{if(!navigator.canShare({files:[f]})){m.textContent='這台裝置無法存檔，請改用 Safari 開啟網頁。';return}try{await navigator.share({files:[f]});m.textContent='完成。'}catch(e){m.textContent=e.name==='AbortError'?'已取消。':'檔案準備好了，請再按一次。'}};let pdf=null;
+$('nD').onclick=async()=>{const m=$('nDT');if(!pdf){m.textContent='正在準備檔案。';try{const r=await fetch('notes/decision-science-notes-v1.0.pdf');if(!r.ok)throw 0;pdf=new File([await r.blob()],'直播完整筆記_AI時代的決策科學課_v1.0.pdf',{type:'application/pdf'})}catch(e){m.textContent='下載失敗，請確認網路。';return}}sh(pdf,m)};
+$('export').onclick=()=>sh(new File(['\ufeff'+all()],'我的決策學習紀錄.txt',{type:'text/plain'}),$('exT'))}}
 show(0);rd();
 }
 </script></body></html>

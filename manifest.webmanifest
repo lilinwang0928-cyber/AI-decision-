@@ -1,0 +1,30 @@
+{
+ "id": "./",
+ "name": "AI 時代的決策科學",
+ "short_name": "決策科學",
+ "description": "判斷素養實驗室：八個單元、六個小遊戲與兩集 Podcast。",
+ "lang": "zh-Hant",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0d4f8c",
+ "theme_color": "#121d26",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
