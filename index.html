@@ -100,10 +100,23 @@ aside nav button{white-space:nowrap}main{width:100%;margin-inline:auto}@media(mi
 #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}#tabs button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;text-align:left;padding:14px 18px;border-radius:14px;font-weight:500;border-color:var(--line);color:var(--ink)}#tabs button[aria-pressed=true]{background:#f0a04b;border-color:#f0a04b;color:#16222b}#chap:not(.full) button:first-child{grid-column:auto}
 .course{display:grid;gap:2px;padding:20px 24px;margin-bottom:20px;border-radius:18px;background:#1b2b37;color:#fff;text-decoration:none;border-left:8px solid #f0a04b}.course b{font-size:20px;line-height:1.45}.course span{font-size:14px;color:#c3d3dc}.course:hover b{text-decoration:underline}
 @media(max-width:700px){#tabs{grid-template-columns:minmax(0,1fr)}.course b{font-size:18px}}@media print{.course{background:none;color:#000;padding:0;border:0}.course span{color:#444}}
+.fin{margin-top:30px;padding:24px;border-radius:22px;background:var(--card);border:3px solid #f0a04b}#finT{margin:0 0 14px;text-align:center;font-weight:700;max-width:none}#next{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:92px;padding:14px 18px 14px 26px;text-align:left;border:0;border-radius:16px;background:#f0a04b;color:#16222b;font-size:24px;font-weight:700;line-height:1.35;box-shadow:0 5px 0 #b86a17}#next:hover{background:#f7b064;color:#16222b}#next:active{translate:0 4px;box-shadow:0 1px 0 #b86a17}#next small{display:block;font-size:15px;font-weight:500}#next i{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#16222b;color:#fff;font-style:normal;font-size:28px}
+.fin2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.fin2 button{width:100%;border-radius:12px;flex:none}
+#pager{display:flex;align-items:center;gap:8px;order:9;margin-left:10px;padding-left:16px;border-left:1px solid #4c6373}#gT{font-size:14px;white-space:nowrap}#player #gN{background:#fff;border-color:#fff;color:#16222b;font-weight:700}#player #pager button{white-space:nowrap}
+.srcs{border:0}.srcs summary{color:var(--mute);font-size:15px}#rd{display:none}
+@media(min-width:961px) and (max-width:1250px){#gP,#gT{display:none}}
+@media(max-width:960px){aside{position:sticky}#rd{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff26}#rd i{display:block;height:100%;width:0;background:#f0a04b}
+#player{flex-wrap:wrap}#pager{order:-2;flex:1 0 100%;margin:0;padding:0 0 8px;border:0;border-bottom:1px solid #40596a;justify-content:space-between}#player #pager button{flex:0 0 auto;min-height:44px;padding:6px 16px;font-size:16px}}
+@media(max-width:620px){.fin{padding:18px 16px 20px}#next{font-size:22px;padding-left:20px}
+#player #pager #gP{padding-inline:12px}#player:not(.used)>button:not(#pp){display:none}#player:not(.used)>#pp{order:-1;flex:none;min-width:72px}#player:not(.used) .pm{flex:1 1 0;order:0;padding-left:6px}#player:not(.used) .pw,#player:not(.used) .pw .wv,#player:not(.used) .pw input{height:20px}body{padding-bottom:176px}}
+@media(max-width:359px){#gP span{display:none}#player #pager button{padding-inline:14px}}
+@media(max-height:480px) and (orientation:landscape){#player{flex-wrap:nowrap}#pager{order:9;flex:none;border:0;padding:0;margin-left:6px}#gP,#gT{display:none}aside{position:static}}
+@media print{.fin{display:none!important}}
+main .duo{padding:0;margin:0 0 20px}.duo h2{font:700 20px/1.5 "Noto Sans TC","PingFang TC",sans-serif;margin:0 0 12px}.duo>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.duo .course{margin:0;align-content:start;border-left:0;border-top:7px solid #5fb7dc}.duo .dec{border-top-color:#f0a04b}.duo strong{font-size:26px;line-height:1.4;color:#a5dcf2}.duo .dec strong{color:#ffc98a}.duo .course b{font-size:17px;font-weight:500}.duo .course span{margin-top:6px}@media(max-width:620px){.duo>div{grid-template-columns:minmax(0,1fr)}.duo strong{font-size:23px}}@media print{.duo{break-before:auto!important;break-inside:avoid}.duo strong{color:#000!important}}
 </style></head><body>
 <header><div class="in"><h1>AI 時代的決策科學</h1><p>判斷素養實驗室。AI 越來越強，哪一段是你的？帶一個真實的決定進來，走完八個單元。</p></div></header>
 <div class="in shell">
-<aside><p id="status"></p><svg id="grow" aria-hidden="true"></svg><progress id="progress" max="8" value="0" aria-label="完成單元數"></progress><nav id="nav" aria-label="單元"></nav></aside>
+<aside><p id="status"></p><svg id="grow" aria-hidden="true"></svg><progress id="progress" max="8" value="0" aria-label="完成單元數"></progress><nav id="nav" aria-label="單元"></nav><div id="rd" aria-hidden="true"><i></i></div></aside>
 <main id="main">
 
 <style>
@@ -231,10 +244,12 @@ aside nav button{white-space:nowrap}main{width:100%;margin-inline:auto}@media(mi
 
 <section id="m10"><p class="src">六個小遊戲，各對應一個單元</p><h2>遊戲總覽</h2><p class="lead">每個遊戲一兩分鐘。玩完再回單元看說明，印象更深。</p><h3>選一個開始</h3><div id="gl"></div></section>
 
-<div class="row end noprint" style="padding-top:20px"><button id="next" class="go">下一單元</button><button id="done"></button></div>
-<footer><a class="course" href="https://sat.cool/course/237" target="_blank" rel="noopener"><span>原課程</span><b>AI 時代的決策科學課｜升級大腦作業系統，讓 AI 成為最強外掛</b><span>sat.cool/course/237（另開分頁）</span></a><p>教材依李海碩《AI 時代的決策科學課》2026/12/28 開賣直播完整筆記 v1.0 改編，圖解取自簡報《AI 時代的決策科學》，部分經裁切。小遊戲為本學習單新增。練習題與教育情境為本學習單新增；非官方課程，未包含正式 335 個框架與 124 個工具。研究數據依筆記轉述，未獨立查證；麥田勝率與離職試算已重新計算。</p><p>Podcast〈用 AI 翻倍人生決策勝率〉、〈用 37% 法則提升決策勝率〉，上線時經壓縮；逐字稿由語音辨識產生。</p><p>本頁不連接 AI API；引導為預設問題。文字保存在此瀏覽器（若支援 localStorage），請勿填寫敏感個資。</p></footer>
+<div class="fin noprint"><p id="finT"></p><button id="next"></button><div class="fin2"><button id="prev">← 上一單元</button><button id="done"></button></div></div>
+<footer><div class="duo" role="region" aria-labelledby="duoT"><h2 id="duoT">李海碩老師的兩門 AI 課，差在哪裡？</h2><div>
+<a class="course" href="https://shop.wordup.com.tw/product/2062?utm_source=teacher_roy&amp;utm_medium=event&amp;utm_campaign=2062" target="_blank" rel="noopener"><strong>教如何學習</strong><b>總校長的AI教育寶典</b><span>shop.wordup.com.tw（另開分頁）</span></a>
+<a class="course dec" href="https://sat.cool/course/237" target="_blank" rel="noopener"><strong>教如何下決策</strong><b>AI 時代的決策科學課｜升級大腦作業系統，讓 AI 成為最強外掛</b><span>sat.cool/course/237（另開分頁），本學習單的來源課程</span></a></div></div><details class="srcs"><summary>教材來源與說明</summary><p>教材依李海碩《AI 時代的決策科學課》2026/12/28 開賣直播完整筆記 v1.0 改編，圖解取自簡報《AI 時代的決策科學》，部分經裁切。小遊戲為本學習單新增。練習題與教育情境為本學習單新增；非官方課程，未包含正式 335 個框架與 124 個工具。研究數據依筆記轉述，未獨立查證；麥田勝率與離職試算已重新計算。</p><p>Podcast〈用 AI 翻倍人生決策勝率〉、〈用 37% 法則提升決策勝率〉，上線時經壓縮；逐字稿由語音辨識產生。</p><p>本頁不連接 AI API；引導為預設問題。文字保存在此瀏覽器（若支援 localStorage），請勿填寫敏感個資。</p></details></footer>
 </main></div>
-<div id="player" role="region" aria-label="Podcast 播放器"><button id="pb" aria-label="倒退 15 秒">−15</button><button id="pp" aria-label="播放">播放</button><button id="pf" aria-label="前進 15 秒">＋15</button><div class="pm"><div class="pt"><span id="pt"></span><span id="pc"></span></div><div class="pw"><div id="pwv"></div><input type="range" id="ps" min="0" max="859" value="0" aria-label="播放位置"></div></div><button id="pr" aria-label="播放速度">1×</button><button id="pl">逐字稿</button></div>
+<div id="player" role="region" aria-label="單元切換與 Podcast 播放器"><div id="pager"><button id="gP" aria-label="上一單元">←<span> 上一單元</span></button><span id="gT"></span><button id="gN">下一單元 →</button></div><button id="pb" aria-label="倒退 15 秒">−15</button><button id="pp" aria-label="播放">播放</button><button id="pf" aria-label="前進 15 秒">＋15</button><div class="pm"><div class="pt"><span id="pt"></span><span id="pc"></span></div><div class="pw"><div id="pwv"></div><input type="range" id="ps" min="0" max="859" value="0" aria-label="播放位置"></div></div><button id="pr" aria-label="播放速度">1×</button><button id="pl">逐字稿</button></div>
 <dialog id="lb" aria-label="放大圖片"><div class="lbar"><b id="lbT"></b><button id="lbP">上一張</button><button id="lbN">下一張</button><button id="lbX">關閉</button></div><div class="lbw"><img id="lbI" alt=""></div></dialog>
 
 <script>
@@ -421,11 +436,11 @@ $('steps').innerHTML=ST.map((s,i)=>`<div class="step ${s[3]==='ai'?'sai':s[3]?''
 // 導覽
 $('nav').innerHTML=titles.map((t,i)=>`<button data-nav="${i}" style="--c:${U[i][0]};--ct:${U[i][2]}"><i>${i>7?'聽讀玩'[i-8]:i+1}</i>${t}</button>`).join('');
 function show(i,move){current=i;titles.forEach((t,j)=>{$('m'+j).hidden=i!==j;$('m'+j).classList.toggle('in-new',i===j&&!!move);const b=$('nav').children[j];b.classList.toggle('active',i===j);b.classList.toggle('done',completed.has(j));i===j?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.title=completed.has(j)?'已完成':''});
- $('status').textContent=completed.size===8?'八支麥穗都收成了！':`完成 ${completed.size} / 8，完成就長麥穗`;$('progress').value=completed.size;$('done').hidden=i>7;$('done').textContent=completed.has(i)?'取消完成標記':'標記本單元完成';const nx=(i+1)%11;$('next').textContent=(i===10?'回到第一單元：':i>6?'接著看：':'下一單元：')+titles[nx];$('next').style.cssText=`--nu:${U[nx][0]};--nt:${U[nx][2]}`;tint(document.body,i);$('done').classList.toggle('on',completed.has(i));grow();
+ $('status').textContent=completed.size===8?'八支麥穗都收成了！':`完成 ${completed.size} / 8，完成就長麥穗`;$('progress').value=completed.size;$('done').hidden=i>7;$('done').textContent=completed.has(i)?'✓ 已完成':'標記完成';const nx=(i+1)%11,last=i===10,u=i<8;$('finT').textContent=u?`第 ${i+1} 單元「${titles[i]}」到這裡結束`:`「${titles[i]}」到這裡結束`;$('next').innerHTML=`<span><small>${last?'回到開頭':i<7?`下一單元，第 ${i+2} / 8`:'八個單元之後，接著看'}</small>${titles[nx]}</span><i aria-hidden="true">→</i>`;$('prev').disabled=$('gP').disabled=i===0;$('gT').textContent=u?`第 ${i+1} / 8 單元`:titles[i];$('gN').textContent=last?'回第 1 單元 →':i<7?'下一單元 →':'下一頁 →';$('gN').setAttribute('aria-label',$('gN').textContent.replace(' →','')+'：'+titles[nx]);tint(document.body,i);$('done').classList.toggle('on',completed.has(i));$('done').setAttribute('aria-pressed',completed.has(i));grow();
  const n=$('nav'),b=n.children[i];n.scrollLeft=b.offsetLeft-n.offsetLeft-40;if(i===2)chart();if(i===7)recap();if(i===9)page(pg);if(i===10)glist();stopGames();if(move){const y=$('main').getBoundingClientRect().top+scrollY;scrollTo(0,innerWidth>960?y:y-$('nav').parentNode.offsetHeight)}}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.nav,true)};
 $('done').onclick=()=>{completed.has(current)?completed.delete(current):(completed.add(current),burst());save();show(current)};
-$('next').onclick=()=>show((current+1)%11,true);
+$('next').onclick=$('gN').onclick=()=>show((current+1)%11,true);$('prev').onclick=$('gP').onclick=()=>show(Math.max(0,current-1),true);
 
 A('[data-save]').forEach(e=>{e.value=state[e.id]||'';e.oninput=()=>{state[e.id]=e.value;save()}});$('oldDate').hidden=!state.date;
 
@@ -534,6 +549,8 @@ $('eB').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n=H.
 
 function glist(){$('gl').innerHTML=[[1,'luck','實力還是運氣','好過程也會輸，要試幾次才看得出來？'],[2,'wheat','麥田摘麥穗','只能往前走，什麼時候該出手？'],[3,'catch','雙螺旋接球','球落地前分清楚：給人還是給 AI？'],[4,'pass','傳球任務','專心數球，你漏看了什麼？'],[5,'stairs','爬上 DEVISE 階梯','把六步排回正確的順序'],[6,'seeds','十季種麥子','勝率 60%，為什麼還會出局？']].map(([i,k,t,d])=>`<button data-goto="${i} ${k}" style="--c:${U[i][0]};--ct:${U[i][2]}"><b>${t}</b><span>${d}</span><span>${best[k]?best[k][1]:'還沒玩過'}</span></button>`).join('')}
 
-show(0);
+const rd=()=>{const e=document.querySelector('.fin').getBoundingClientRect().top+scrollY-innerHeight+160;$('rd').firstElementChild.style.width=Math.max(0,Math.min(100,e>0?scrollY/e*100:100))+'%'};addEventListener('scroll',rd,{passive:true});addEventListener('resize',rd);
+au.addEventListener('play',()=>$('player').classList.add('used'));
+show(0);rd();
 }
 </script></body></html>
