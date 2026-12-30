@@ -1,5 +1,5 @@
 // 網頁本體：有網路時一律拿最新版，沒網路才用快取
-const SHELL='decision-shell-d4277053',MEDIA='decision-media-v1',FONT='decision-fonts-v1';
+const SHELL='decision-shell-d5451986',MEDIA='decision-media-v1',FONT='decision-fonts-v1';
 const CORE=['./','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('decision-shell-')&&x!==SHELL).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
